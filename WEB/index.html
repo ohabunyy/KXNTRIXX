@@ -1,0 +1,126 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KXNTRIX - Giriş & Kayıt</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- CSS Dosyası -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Ana Konteyner -->
+    <div id="main-container" class="fade-in-blur-anim">
+        
+        <!-- Sol Taraftaki Giriş Metinleri ve Animasyon -->
+        <div id="intro-section" class="section-left">
+            <h1 id="brand-name">KXNTRIX</h1>
+            <p id="welcome-message"></p> <!-- Typing animasyonu buraya yazacak -->
+            <div id="message-box" class="message-box"></div>
+        </div>
+
+        <!-- Sağ Taraftaki Formlar ve Panel -->
+        <div id="form-section" class="section-right glass-panel">
+            
+            <!-- Form Değiştirme Butonları -->
+            <div class="toggle-buttons">
+                <button id="show-login-btn" class="neon-btn active-toggle">Giriş Yap</button>
+                <button id="show-register-btn" class="neon-btn">Kayıt Ol</button>
+            </div>
+
+            <!-- Giriş ve Kayıt Formlarını Tutacak Kayar Alan -->
+            <div class="form-slider-container">
+                <div id="form-slider" class="form-slider">
+                    
+                    <!-- 1. Giriş Formu -->
+                    <div id="login-form-wrapper" class="auth-form-wrapper">
+                        <form id="login-form" class="auth-form">
+                            <h2 class="form-title">Giriş Yap</h2>
+
+                            
+                            <div class="input-group">
+                                <label for="login-username">Kullanıcı Adı</label>
+                                <input type="text" id="login-username" placeholder="Min. 3 karakter" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="login-password">Şifre</label>
+                                <input type="password" id="login-password" placeholder="Min. 6 karakter" required>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn neon-glow-btn">Giriş Yap</button>
+                       
+                        </form>
+                    </div>
+
+                    <!-- 2. Kayıt Formu -->
+                    <div id="register-form-wrapper" class="auth-form-wrapper">
+                        <form id="register-form" class="auth-form">
+                            <h2 class="form-title">Kayıt Ol</h2>
+                            
+                            <div class="input-group">
+                                <label for="reg-username">Kullanıcı Adı</label>
+                                <input type="text" id="reg-username" placeholder="Min. 3 karakter" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="reg-password">Şifre</label>
+                                <input type="password" id="reg-password" placeholder="Min. 6 karakter" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="reg-confirm-password">Şifre Tekrar</label>
+                                <input type="password" id="reg-confirm-password" placeholder="Şifrenizi onaylayın" required>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn neon-glow-btn">Kayıt Ol</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div> <!-- #main-container Bitişi -->
+
+    <!-- Dashboard Görünümü (Gizli Başlangıç) -->
+    <div id="dashboard-container" class="dashboard-container hidden">
+        <!-- Dashboard Başlık ve Çıkış -->
+        <header class="dashboard-header">
+            <h1 id="dashboard-greeting" class="neon-text">Hoş geldin, [kullanıcı adı]!</h1>
+            <button id="logout-btn" class="neon-glow-btn logout-btn">Çıkış Yap</button>
+        </header>
+
+        <!-- Dashboard İçerik -->
+        <div class="dashboard-content">
+            <!-- Instagram Logosunu İçeren Link -->
+            <a href="https://www.instagram.com/kxntrix" target="_blank" class="instagram-link neon-glow-btn">
+                <!-- Instagram SVG İkonu -->
+                <svg viewBox="0 0 24 24" class="instagram-icon" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.79.18 5.532 1.916 5.75 5.75.058 1.265.069 1.645.069 4.849 0 3.204-.012 3.584-.069 4.849-.218 3.834-1.954 5.575-5.75 5.75-1.265.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.833-.218-5.574-1.953-5.75-5.75-.058-1.265-.07-1.644-.07-4.849 0-3.204.012-3.584.07-4.849.218-3.834 1.954-5.575 5.75-5.75 1.265-.058 1.644-.07 4.849-.07zm0-2.163c-3.259 0-3.668.014-4.944.072-4.435.247-6.793 2.604-7.049 7.049-.058 1.276-.072 1.685-.072 4.943 0 3.259.014 3.668.072 4.944.247 4.435 2.604 6.792 7.049 7.049 1.276.058 1.685.072 4.944.072 3.259 0 3.668-.014 4.944-.072 4.435-.247 6.793-2.604 7.049-7.049.058-1.276.072-1.685.072-4.944 0-3.259-.014-3.668-.072-4.943-.247-4.435-2.604-6.793-7.049-7.049-1.276-.058-1.685-.072-4.944-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4c0 2.209-1.791 4-4 4zm7.25-10.432c-.521 0-.946.425-.946.947s.425.946.946.946.946-.424.946-.946c0-.522-.424-.947-.946-.947z"/>
+                </svg>
+            </a>
+            
+            <!-- Oyunu İndir Butonu -->
+            <a href="https://play.google.com/store/apps/details?id=com.uumut57cimicomhotmail.appBounceBoss" target="_blank" class="download-link">
+                <button class="neon-glow-btn download-btn">Oyunu İndir</button>
+            </a>
+        </div>
+    </div> <!-- #dashboard-container Bitişi -->
+
+    <!-- JavaScript Dosyası -->
+    <script src="script.js"></script>
+    <script>
+        // Sayfa yüklendiğinde JavaScript'in başlatılması için basit bir kontrol
+        window.addEventListener('load', () => {
+            const main = document.getElementById('main-container');
+            if (main) {
+                // Fade-in animasyonunu başlatmak için sınıfı kaldır
+                main.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
